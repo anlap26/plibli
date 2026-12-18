@@ -2,12 +2,16 @@ name: Deploy plibli.com
 
 # plibli.com = root-based copy of games/ from anlap26/anlap26.github.io (public).
 # Source of truth stays there; this repo only builds and publishes it.
-# Triggers: hourly (cheap, catches the daily codes push and the midnight week refresh),
-# manual run, e.g. right after the codes routine pushes:  gh workflow run deploy.yml -R anlap26/plibli
+# Triggers: twice an hour (the single hourly slot was being skipped for hours at a time),
+# a push to this repo, a manual run, or a repository_dispatch of type "publish"
+# from anlap26/anlap26.github.io. Manual: gh workflow run deploy.yml -R anlap26/plibli
 on:
   schedule:
     - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
+  repository_dispatch:
+    types: [publish]
   push:
     branches: [main]
 
